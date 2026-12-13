@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vue 模板双向转换</title>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="heading"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#11634e"/><path d="M7 12h17l-5-5M25 20H8l5 5" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>
+        <h1>Vue 模板双向转换</h1>
+      </div>
+      <a href="#checks" id="summary">运行检查</a>
+    </header>
+    <div class="toolbar">
+      <div class="tabs" aria-label="选择输入示例">
+        <button id="basic">原题示例</button>
+        <button id="deep">嵌套与转义</button>
+      </div>
+      <button id="run" title="Ctrl + Enter">运行转换 <span aria-hidden="true">↵</span></button>
+    </div>
+    <div id="error" role="alert" hidden></div>
+    <div class="workspace">
+      <section class="editor">
+        <div class="title"><label for="input">输入 JSON</label><span id="inputState">可编辑</span></div>
+        <textarea id="input" wrap="off" spellcheck="false" autocapitalize="off"></textarea>
+      </section>
+      <section class="preview">
+        <div class="title"><h2>Vue 渲染结果</h2><span id="match" role="status"></span></div>
+        <div id="view"></div>
+        <p>点文字可直接编辑预览。反向 JSON 会随之更新，原始输入保持不变。</p>
+      </section>
+      <section class="output">
+        <div class="tabs" aria-label="选择输出内容">
+          <button id="source">Vue 模板</button><button id="reverse">反向 JSON</button><button id="html">渲染 HTML</button>
+        </div>
+        <pre id="code" tabindex="0" aria-label="转换结果"></pre>
+      </section>
+    </div>
+    <details id="checks">
+      <summary>查看验证结果</summary>
+      <ul id="results"></ul>
+    </details>
+    <footer>
+      <p>模板只描述绑定关系。逆向转换还需要 Vue 渲染出的 HTML，其中的 <code>data-layout</code> 保留类型、列表 ID、字段顺序和未显示的样式信息。</p>
+      <a href="https://github.com/BetaSu/fe-hunter/issues/42" target="_blank" rel="noreferrer">查看第 42 题 ↗</a>
+    </footer>
+  </main>
+  <script type="module" src="/main.ts"></script>
+</body>
+</html>

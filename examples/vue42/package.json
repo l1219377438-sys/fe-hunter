@@ -1,0 +1,21 @@
+{
+  "name": "vue-template-roundtrip",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "start": "vite",
+    "test": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@vue/compiler-dom": "3.5.47",
+    "vue": "3.5.47"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  },
+  "stackblitz": {
+    "startCommand": "npm run dev"
+  }
+}

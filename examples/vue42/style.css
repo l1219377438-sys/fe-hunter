@@ -1,0 +1,86 @@
+:root {
+  color-scheme: light;
+  font: 15px/1.6 system-ui, "Microsoft YaHei", sans-serif;
+  --line: #d9e4e1;
+  --ink: #183934;
+  --muted: #516961;
+  --green: #11634e;
+  color: var(--ink);
+  background: #f5f8f6;
+}
+* { box-sizing: border-box }
+body, h1, h2, p, pre, ul { margin: 0 }
+main { max-width: 1200px; margin: auto; padding: clamp(12px, 3.4vw, 42px) }
+header, .heading, .title, .toolbar, footer, .tabs { display: flex; align-items: center; gap: 12px }
+header, .toolbar, .title, footer { justify-content: space-between }
+h1 { font-size: clamp(18px, 2.6vw, 25px); line-height: 1.2 }
+a { color: var(--green); font-weight: 600; white-space: nowrap; text-underline-offset: 4px }
+#summary { font-size: 13px }
+.toolbar { margin: 24px 0 14px; gap: 6px; flex-wrap: wrap }
+.tabs { gap: 3px; flex-wrap: wrap }
+button, summary { cursor: pointer }
+button {
+  border: 0;
+  padding: 8px 12px;
+  font: 600 14px/1.5 system-ui, "Microsoft YaHei", sans-serif;
+  border-radius: 7px;
+  color: var(--muted);
+  background: transparent;
+}
+button:hover { color: var(--green); background: #e8f2ed }
+button[aria-pressed=true] { color: #095139; background: #dcefe6 }
+#run { background: var(--green); color: white; padding-inline: 16px }
+#run:hover { background: #094331 }
+#run span { margin-left: 8px }
+.workspace { display: grid; grid-template-columns: 40% minmax(0, 1fr); gap: 14px }
+section, details {
+  min-width: 0;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.editor { grid-row: span 2; display: flex; flex-direction: column }
+.title { padding: 13px 18px; border-bottom: 1px solid var(--line); font-weight: 650 }
+.title h2 { font-size: inherit }
+.title span { font-size: 12px; color: var(--muted) }
+#input, #code, code { font: 14px/1.6 "SFMono-Regular", Consolas, monospace }
+#code, #input { width: 100%; display: block; border: none; padding: 16px 18px; color: #193b3a; tab-size: 2 }
+#input { height: 0; flex: 1; min-height: 200px; resize: none; background: white }
+#code { height: clamp(268px, 38vh, 430px); overflow: auto; background: #132f30; color: #e3f4ed; white-space: pre-wrap; overflow-wrap: anywhere }
+.output .tabs { padding: 8px 10px }
+#view { padding: 16px 20px; min-height: 135px; overflow-wrap: anywhere; max-height: 340px; overflow: auto }
+#view :is(h1,h2,h3,h4,h5,h6,p,pre) { margin: 0; white-space: pre-wrap }
+#view [contenteditable] { border-radius: 3px; cursor: text; padding-inline: 2px }
+#view [contenteditable]:hover { background: #edf5f1 }
+:focus-visible { outline: 2px solid #238166; outline-offset: -2px }
+#view :focus-visible { outline-offset: 1px }
+.preview > p, footer { font-size: 13px; color: var(--muted) }
+.preview > p { padding: 0 18px 14px }
+details { padding: 14px 18px; margin: 14px 0; font-size: 14px }
+summary { font-weight: 650 }
+ul { list-style: none; padding: 8px 0 0 }
+li { padding-top: 4px }
+.ok, .title .ok { color: var(--green) }
+.changed, .title .changed, #error { color: #964315 }
+#error { background: #ffefdf; padding: 10px 15px; margin-bottom: 14px; border-radius: 8px; overflow-wrap: anywhere }
+footer { align-items: flex-start; margin: 16px 0 }
+footer p { max-width: 720px }
+@media (max-width: 720px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); gap: 10px }
+  .editor { grid-row: auto }
+  #input { height: 215px; flex: auto; resize: vertical }
+  .toolbar { margin-top: 18px }
+  .heading { gap: 8px }
+  .title { padding: 11px 14px }
+  .output .tabs { padding: 6px }
+  button, #run { font-size: 13px; padding: 7px 9px }
+  #code, #input { padding: 12px 14px; font-size: 13px }
+  #view { min-height: 0; padding: 12px 16px }
+  footer { flex-direction: column }
+}
+@media (max-width: 340px) {
+  svg, #run span { display: none }
+  header { flex-wrap: wrap }
+  .tabs button { padding-inline: 6px }
+}

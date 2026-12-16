@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单行与两行省略 · CSS 实测</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #17263e; font: 16px/1.6 "Segoe UI","Microsoft YaHei",sans-serif; }
+main { width: min(100%, 920px); margin: 0 auto; padding: clamp(16px, 4vw, 38px); }
+h1 { margin: 0 0 6px; font-size: clamp(22px, 4vw, 30px); line-height: 1.4; letter-spacing: .015em; }
+p { margin: 0; }
+header p { font-size: 14px; color: #4f6072; }
+header { margin-bottom: 23px; }
+.titles { background: #eff4f8; border-radius: 8px; font-weight: 600; font-size: 14px; padding: 10px 0; }
+.titles > span { padding-left: 12px; }
+article { border-bottom: 1px solid #dce5eb; padding: 16px 0 18px; }
+h2 { margin: 0 0 8px; font-size: 14px; line-height: 22px; color: #344c6b; }
+h2 span { color: #08756c; font-size: 13px; font-weight: 700; padding-right: 8px; font-variant-numeric: tabular-nums; }
+.caption { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.caption h2 { grid-area: 1 / 1; }
+details { grid-column: 1 / -1; grid-row: 1; min-width: 0; }
+summary { width: max-content; margin-left: auto; cursor: pointer; font-size: 13px; color: #08685d; }
+summary:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
+details p { margin: 9px 0 14px; padding: 10px 12px; font-size: 15px; background: #f0f9f6; border-radius: 6px; overflow-wrap: anywhere; }
+details[open] summary { font-weight: 600; }
+.pair { display: flex; gap: clamp(16px, 4vw, 36px); }
+.slot {
+  flex: 1;
+  min-width: 0; /* 允许这一层收缩到内容固有宽度以下 */
+}
+.slot p { line-height: 26px; font-size: 16px; font-variant-numeric: tabular-nums; }
+.one {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.two {
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+@media (max-width: 520px) {
+  .slot p { font-size: 15px; line-height: 24px; }
+  .titles > span { padding-left: 8px; }
+  article { padding: 13px 0; }
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1>单行与两行省略</h1><p>同一段文字，两列等宽。缩放窗口或展开原文，查看截断位置。</p></header>
+<div class="pair titles"><span class="slot">单行</span><span class="slot">最多两行</span></div>
+<article>
+  <div class="caption">
+    <h2><span>01</span>连续数字</h2>
+    <details><summary aria-label="查看连续数字原文">原文</summary><p>12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890</p></details>
+  </div>
+  <div class="pair">
+    <div class="slot"><p class="one">12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890</p></div>
+    <div class="slot"><p class="two">12345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890</p></div>
+  </div>
+</article>
+<article>
+  <div class="caption">
+    <h2><span>02</span>连续字母</h2>
+    <details><summary aria-label="查看连续字母原文">原文</summary><p>NorthWindObservatoryLongUnbrokenIdentifierForTheMonthlyRainfallMeasurementArchiveCloudObservatoryWeatherStationCalibrationAndMeasurementReport</p></details>
+  </div>
+  <div class="pair">
+    <div class="slot"><p class="one">NorthWindObservatoryLongUnbrokenIdentifierForTheMonthlyRainfallMeasurementArchiveCloudObservatoryWeatherStationCalibrationAndMeasurementReport</p></div>
+    <div class="slot"><p class="two">NorthWindObservatoryLongUnbrokenIdentifierForTheMonthlyRainfallMeasurementArchiveCloudObservatoryWeatherStationCalibrationAndMeasurementReport</p></div>
+  </div>
+</article>
+<article>
+  <div class="caption">
+    <h2><span>03</span>中文混排</h2>
+    <details><summary aria-label="查看中文混排原文">原文</summary><p>本周共收集到 37 条产品建议，最受关注的功能是导出报表、按月筛选和一键分享。处理进度可在项目详情里查看，完成后将自动通知提交建议的用户。</p></details>
+  </div>
+  <div class="pair">
+    <div class="slot"><p class="one">本周共收集到 37 条产品建议，最受关注的功能是导出报表、按月筛选和一键分享。处理进度可在项目详情里查看，完成后将自动通知提交建议的用户。</p></div>
+    <div class="slot"><p class="two">本周共收集到 37 条产品建议，最受关注的功能是导出报表、按月筛选和一键分享。处理进度可在项目详情里查看，完成后将自动通知提交建议的用户。</p></div>
+  </div>
+</article>
+<article class="short">
+  <div class="caption">
+    <h2><span>04</span>短文本</h2>
+    <details><summary aria-label="查看短文本原文">原文</summary><p>无需省略</p></details>
+  </div>
+  <div class="pair">
+    <div class="slot"><p class="one">无需省略</p></div>
+    <div class="slot"><p class="two">无需省略</p></div>
+  </div>
+</article>
+</main>
+</body>
+</html>
